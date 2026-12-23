@@ -2,7 +2,7 @@
 
 # 💎 Bundler::Impact
 
-[![Version][👽versioni]][👽version] [![Ruby Users Forum][✉️ruby-forum-top-img]][✉️ruby-forum] [![GitHub tag (latest SemVer)][⛳️tag-img]][⛳️tag] [![License: MIT][📄license-img]][📄license] [![Total downloads][👽dl-ranki]][👽dl-rank] [![CI Heads][🚎3-hd-wfi]][🚎3-hd-wf] [![CI Runtime Dependencies @ HEAD][🚎12-crh-wfi]][🚎12-crh-wf] [![CI Current][🚎11-c-wfi]][🚎11-c-wf] [![CI Truffle Ruby][🚎9-t-wfi]][🚎9-t-wf] [![CI JRuby][🚎10-j-wfi]][🚎10-j-wf] [![Deps Locked][🚎13-🔒️-wfi]][🚎13-🔒️-wf] [![Deps Unlocked][🚎14-🔓️-wfi]][🚎14-🔓️-wf] [![CI Test Coverage][🚎2-cov-wfi]][🚎2-cov-wf] [![CI Style][🚎5-st-wfi]][🚎5-st-wf] [![Apache SkyWalking Eyes License Compatibility Check][🚎15-🪪-wfi]][🚎15-🪪-wf] [![Duel][⚔️duel-img]][⚔️duel]
+[![Version][👽versioni]][👽version] [![Ruby Users Forum][✉️ruby-forum-top-img]][✉️ruby-forum] [![GitHub tag (latest SemVer)][⛳️tag-img]][⛳️tag] [![License: MIT][📄license-img]][📄license] [![Total downloads][👽dl-ranki]][👽dl-rank] [![CodeCov Test Coverage][🏀codecovi]][🏀codecov] [![Coveralls Test Coverage][🏀coveralls-img]][🏀coveralls] [![QLTY Test Coverage][🏀qlty-covi]][🏀qlty-cov] [![QLTY Maintainability][🏀qlty-mnti]][🏀qlty-mnt] [![CI Heads][🚎3-hd-wfi]][🚎3-hd-wf] [![CI Runtime Dependencies @ HEAD][🚎12-crh-wfi]][🚎12-crh-wf] [![CI Current][🚎11-c-wfi]][🚎11-c-wf] [![CI Truffle Ruby][🚎9-t-wfi]][🚎9-t-wf] [![CI JRuby][🚎10-j-wfi]][🚎10-j-wf] [![Deps Locked][🚎13-🔒️-wfi]][🚎13-🔒️-wf] [![Deps Unlocked][🚎14-🔓️-wfi]][🚎14-🔓️-wf] [![CI Test Coverage][🚎2-cov-wfi]][🚎2-cov-wf] [![CI Style][🚎5-st-wfi]][🚎5-st-wf] [![Apache SkyWalking Eyes License Compatibility Check][🚎15-🪪-wfi]][🚎15-🪪-wf] [![Duel][⚔️duel-img]][⚔️duel]
 
 `if ci_badges.map(&:color).detect { it != "green"}` ☝️ [let me know on Discord][✉️discord-invite] or [RubyForum][✉️ruby-forum], as I may have missed the notification.
 
@@ -101,7 +101,7 @@ appreciate it if you suggest to your company to become a rubythems sponsor.**
 | Tokens to Remember | [![Gem name][⛳️name-img]][⛳️gem-name] [![Gem namespace][⛳️namespace-img]][⛳️gem-namespace] |
 |-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Works with JRuby | [![JRuby 10.0 Compat][💎jruby-10.0i]][🚎jruby-10.0-wf] [![JRuby current Compat][💎jruby-c-i]][🚎10-j-wf] [![JRuby HEAD Compat][💎jruby-headi]][🚎3-hd-wf]|
-| Works with Truffle Ruby | [![Truffle Ruby 24.2 Compat][💎truby-24.2i]][🚎truby-24.2-wf] [![Truffle Ruby 25.0 Compat][💎truby-25.0i]][🚎truby-25.0-wf] [![Truffle Ruby 33.0 Compat][💎truby-33.0i]][🚎truby-33.0-wf] [![Truffle Ruby current Compat][💎truby-c-i]][🚎9-t-wf]|
+| Works with Truffle Ruby | [![Truffle Ruby 33.0 Compat][💎truby-33.0i]][🚎truby-33.0-wf] [![Truffle Ruby current Compat][💎truby-c-i]][🚎9-t-wf]|
 | Works with MRI Ruby 4 | [![Ruby current Compat][💎ruby-c-i]][🚎11-c-wf] [![Ruby HEAD Compat][💎ruby-headi]][🚎3-hd-wf]|
 | Works with MRI Ruby 3 | [![Ruby 3.2 Compat][💎ruby-3.2i]][🚎ruby-3.2-wf] [![Ruby 3.3 Compat][💎ruby-3.3i]][🚎ruby-3.3-wf] [![Ruby 3.4 Compat][💎ruby-3.4i]][🚎ruby-3.4-wf]|
 | Support & Community | [![Join Me on Daily.dev's RubyFriends][✉️ruby-friends-img]][✉️ruby-friends] [![Get help from RubyForum][✉️ruby-forum-img]][✉️ruby-forum] [![Live Chat on Discord][✉️discord-invite-img-ftb]][✉️discord-invite] [![Get help from me on Upwork][👨🏼‍🏫expsup-upwork-img]][👨🏼‍🏫expsup-upwork] [![Get help from me on Codementor][👨🏼‍🏫expsup-codementor-img]][👨🏼‍🏫expsup-codementor] |
@@ -170,6 +170,10 @@ Other support channels:
 - [![Ruby Users Forum][✉️ruby-forum-img]][✉️ruby-forum]
 - [![Live Chat on Discord][✉️discord-invite-img-ftb]][✉️discord-invite]
 
+## 🔐 Security
+
+See [SECURITY.md][🔐security].
+
 ## 🤝 Contributing
 
 If you need some ideas of where to help, you could work on adding more code coverage,
@@ -182,6 +186,19 @@ See [CONTRIBUTING.md][🤝contributing] for more detailed instructions.
 ### 🚀 Release Instructions
 
 See [CONTRIBUTING.md][🤝contributing].
+
+### Code Coverage
+
+<details markdown="1">
+<summary>Coverage service badges</summary>
+
+[![Coverage Graph][🏀codecov-g]][🏀codecov]
+
+[![Coveralls Test Coverage][🏀coveralls-img]][🏀coveralls]
+
+[![QLTY Test Coverage][🏀qlty-covi]][🏀qlty-cov]
+
+</details>
 
 ### 🪇 Code of Conduct
 
@@ -336,12 +353,18 @@ Thanks for RTFM. ☺️
 [👽dl-ranki]: https://img.shields.io/gem/dt/bundler-impact.svg
 [👽version]: https://clickgems.clickhouse.com/dashboard/bundler-impact
 [👽versioni]: https://img.shields.io/gem/v/bundler-impact.svg
+[🏀qlty-mnt]: https://qlty.sh/gh/rubythems/projects/bundler-impact
+[🏀qlty-mnti]: https://qlty.sh/gh/rubythems/projects/bundler-impact/maintainability.svg
+[🏀qlty-cov]: https://qlty.sh/gh/rubythems/projects/bundler-impact/metrics/code?sort=coverageRating
+[🏀qlty-covi]: https://qlty.sh/gh/rubythems/projects/bundler-impact/coverage.svg
+[🏀codecov]: https://codecov.io/gh/rubythems/bundler-impact
+[🏀codecovi]: https://codecov.io/gh/rubythems/bundler-impact/graph/badge.svg
+[🏀coveralls]: https://coveralls.io/github/rubythems/bundler-impact?branch=main
+[🏀coveralls-img]: https://coveralls.io/repos/github/rubythems/bundler-impact/badge.svg?branch=main
 [🚎ruby-3.2-wf]: https://github.com/rubythems/bundler-impact/actions/workflows/ruby-3.2.yml
 [🚎ruby-3.3-wf]: https://github.com/rubythems/bundler-impact/actions/workflows/ruby-3.3.yml
 [🚎ruby-3.4-wf]: https://github.com/rubythems/bundler-impact/actions/workflows/ruby-3.4.yml
 [🚎jruby-10.0-wf]: https://github.com/rubythems/bundler-impact/actions/workflows/jruby-10.0.yml
-[🚎truby-24.2-wf]: https://github.com/rubythems/bundler-impact/actions/workflows/truffleruby-24.2.yml
-[🚎truby-25.0-wf]: https://github.com/rubythems/bundler-impact/actions/workflows/truffleruby-25.0.yml
 [🚎truby-33.0-wf]: https://github.com/rubythems/bundler-impact/actions/workflows/truffleruby-33.0.yml
 [🚎2-cov-wf]: https://github.com/rubythems/bundler-impact/actions/workflows/coverage.yml
 [🚎2-cov-wfi]: https://github.com/rubythems/bundler-impact/actions/workflows/coverage.yml/badge.svg
@@ -368,8 +391,6 @@ Thanks for RTFM. ☺️
 [💎ruby-3.4i]: https://img.shields.io/badge/Ruby-3.4-CC342D?style=for-the-badge&logo=ruby&logoColor=white
 [💎ruby-c-i]: https://img.shields.io/badge/Ruby-current-CC342D?style=for-the-badge&logo=ruby&logoColor=green
 [💎ruby-headi]: https://img.shields.io/badge/Ruby-HEAD-CC342D?style=for-the-badge&logo=ruby&logoColor=blue
-[💎truby-24.2i]: https://img.shields.io/badge/Truffle_Ruby-24.2-34BCB1?style=for-the-badge&logo=ruby&logoColor=pink
-[💎truby-25.0i]: https://img.shields.io/badge/Truffle_Ruby-25.0-34BCB1?style=for-the-badge&logo=ruby&logoColor=pink
 [💎truby-33.0i]: https://img.shields.io/badge/Truffle_Ruby-33.0-34BCB1?style=for-the-badge&logo=ruby&logoColor=pink
 [💎truby-c-i]: https://img.shields.io/badge/Truffle_Ruby-current-34BCB1?style=for-the-badge&logo=ruby&logoColor=green
 [💎jruby-10.0i]: https://img.shields.io/badge/JRuby-10.0-FBE742?style=for-the-badge&logo=ruby&logoColor=red
@@ -383,6 +404,7 @@ Thanks for RTFM. ☺️
 [🤝cb-pulls]: https://codeberg.org/rubythems/bundler-impact/pulls
 [🤝cb-donate]: https://donate.codeberg.org/
 [🤝contributing]: https://github.com/rubythems/bundler-impact/blob/main/CONTRIBUTING.md
+[🏀codecov-g]: https://codecov.io/gh/rubythems/bundler-impact/graph/badge.svg
 [🖐contrib-rocks]: https://contrib.rocks
 [🖐contributors]: https://github.com/rubythems/bundler-impact/graphs/contributors
 [🖐contributors-img]: https://contrib.rocks/image?repo=rubythems/bundler-impact
@@ -429,10 +451,10 @@ Thanks for RTFM. ☺️
 | Field | Value |
 |---|---|
 | Package | bundler-impact |
-| Description | TODO: Write a longer description or delete this line. |
-| Homepage | TODO: Put your gem's website or public repo URL here. |
+| Description | 💎 TODO: Write a longer description or delete this line. |
+| Homepage | https://github.com/rubythems/bundler-impact |
 | Source | https://github.com/rubythems/bundler-impact |
 | License | `MIT` |
-| Funding | https://github.com/sponsors/rubythems, https://opencollective.com/galtzo-floss, https://thanks.dev/u/gh/rubythems |
+| Funding | https://github.com/sponsors/pboling, https://github.com/sponsors/rubythems, https://ko-fi.com/pboling, https://liberapay.com/pboling/donate, https://opencollective.com/galtzo-floss, https://thanks.dev/u/gh/rubythems, https://www.buymeacoffee.com/pboling |
 
 <!-- kettle-jem:metadata:end -->
