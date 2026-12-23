@@ -1,6 +1,6 @@
 The MIT License (MIT)
 
-Copyright (c) 2026 |7eter l-|. l3oling
+See [LICENSE.md](LICENSE.md) for the copyright notice.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
