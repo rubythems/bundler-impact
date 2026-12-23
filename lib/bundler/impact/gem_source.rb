@@ -11,6 +11,8 @@ module Bundler
     # one, otherwise a fetched copy unpacked to a temporary directory.
     # Nothing is installed and no gem code is run.
     class GemSource
+      WORKDIR_PREFIX = "bundler-impact-"
+
       def initialize(shell: Shell, gem_dirs: nil, workdir: nil, **)
         @shell = shell
         @gem_dirs = gem_dirs || default_gem_dirs
@@ -23,11 +25,13 @@ module Bundler
         scan_root(installed(name, version) || fetched(name, version, remote: remote))
       end
 
-      # Removes only a work directory this object created itself.
+      # Removes only a work directory this object created itself, and only
+      # when it is where and what `Dir.mktmpdir` made: this is the one place
+      # the gem deletes anything.
       def cleanup
         return unless @owns_workdir && @workdir
 
-        FileUtils.remove_entry(@workdir) if File.directory?(@workdir)
+        FileUtils.remove_entry(@workdir) if removable?(@workdir)
         @workdir = nil
       end
 
@@ -68,7 +72,14 @@ module Bundler
       end
 
       def workdir
-        @workdir ||= Dir.mktmpdir("bundler-impact")
+        @workdir ||= Dir.mktmpdir(WORKDIR_PREFIX)
+      end
+
+      def removable?(dir)
+        return false unless File.directory?(dir) && !File.symlink?(dir)
+
+        File.basename(dir).start_with?(WORKDIR_PREFIX) &&
+          File.dirname(File.realpath(dir)) == File.realpath(Dir.tmpdir)
       end
 
       # A gem's tests and benchmarks are not what a consumer calls.

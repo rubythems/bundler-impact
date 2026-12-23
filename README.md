@@ -82,6 +82,13 @@ It can also be installed as a Bundler plugin:
 bundle plugin install bundler-impact
 ```
 
+> [!WARNING]
+> Never run `bundle plugin install bundler-impact --path DIR`
+> with `DIR` set to a working checkout. When a plugin fails to load, Bundler deletes
+> the plugin's directory, and for `--path` that directory is `DIR`: uncommitted work
+> is gone. To try the plugin from a checkout of this gem, run `bundle exec rake plugin:try`,
+> which installs from a throwaway copy.
+
 ## 🔧 Basic Usage
 
 Check every upgrade your Gemfile allows:

@@ -90,6 +90,8 @@ Please file a bug if you notice a violation of semantic versioning.
   setup-ruby-flash planning and can prepare appraisal-only jobs without
   installing the main Gemfile bundle.
 
+- Temporary gem downloads are only removed when they are the directory this gem created under the system temporary directory
+
 ### Deprecated
 
 ### Removed
@@ -168,6 +170,8 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261212-006 - Generated `Appraisal.root.gemfile` loads `gemfiles/modular/templating.gemfile` under plain Bundler (`bundle check`/`install`/`update`) when `K_JEM_TEMPLATING=true` or `STRUCTUREDMERGE_DEV` is set, not only inside `generator_only`, so unreleased StructuredMerge siblings resolve outside Appraisal generation.
 
 ### Security
+
+- `plugins.rb` loads nothing until `bundle impact` runs, so a load failure can no longer make `bundle plugin install --path` delete the source directory; `rake plugin:try` installs the plugin from a throwaway copy
 
 ## [0.1.0] - 2026-12-23
 

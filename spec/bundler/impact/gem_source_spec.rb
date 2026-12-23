@@ -61,6 +61,19 @@ RSpec.describe Bundler::Impact::GemSource do
     expect(File.directory?(work)).to be(false)
   end
 
+  it "never removes a directory it did not make in the temporary directory" do
+    Dir.mktmpdir do |elsewhere|
+      precious = File.join(elsewhere, "bundler-impact-looks-right")
+      FileUtils.mkdir_p(precious)
+      source = described_class.new(shell: shell, gem_dirs: [])
+      source.instance_variable_set(:@workdir, precious)
+
+      source.cleanup
+
+      expect(File.directory?(precious)).to be(true)
+    end
+  end
+
   it "looks in RubyGems' and Bundler's directories by default" do
     expect(described_class.new(shell: shell).instance_variable_get(:@gem_dirs)).to include(*Gem.path)
   end
