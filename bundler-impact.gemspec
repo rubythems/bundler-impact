@@ -12,8 +12,10 @@ Gem::Specification.new do |spec|
   spec.authors = ["|7eter l-|. l3oling"]
   spec.email = ["peter.boling@gmail.com"]
 
-  spec.summary = "💎 TODO: Write a short summary, because RubyGems requires one."
-  spec.description = "💎 TODO: Write a longer description or delete this line."
+  spec.summary = "💎 bundle impact: see which gem upgrades reach code your project calls"
+  spec.description = "💎 Adds `bundle impact`. For each upgrade `bundle outdated` reports, or each version change between two lockfiles, " \
+    "it runs StructuredMerge's `smorg impact` static analysis and reports whether the change is " \
+    "SAFE, BEHAVIORAL, BREAKING or UNKNOWN for the code your project calls. Works with the Rust `smorg` or the Ruby `smorg-rb`."
   spec.homepage = "https://github.com/rubythems/bundler-impact"
   spec.licenses = ["MIT"]
   spec.required_ruby_version = ">= 3.2.0"
@@ -36,7 +38,7 @@ Gem::Specification.new do |spec|
     end
   end
 
-  spec.metadata["homepage_uri"] = "TODO: Put your gem's website or public repo URL here."
+  spec.metadata["homepage_uri"] = spec.homepage
   spec.metadata["source_code_uri"] = "#{spec.homepage}/tree/v#{spec.version}"
   spec.metadata["changelog_uri"] = "#{spec.homepage}/blob/v#{spec.version}/CHANGELOG.md"
   spec.metadata["bug_tracker_uri"] = "#{spec.homepage}/issues"
@@ -79,6 +81,8 @@ Gem::Specification.new do |spec|
     *enumerate_package_files.call("exe")
   ]
   # kettle-jem:freeze
+  # Bundler loads plugins.rb from the gem root when this gem is installed as a plugin.
+  spec.files << "plugins.rb"
   # Keep locally built native binaries out of release packages.
   spec.files.reject! { |path| path.end_with?(".bundle", ".so", ".dylib", ".dll", ".o", ".a") }
   # kettle-jem:unfreeze

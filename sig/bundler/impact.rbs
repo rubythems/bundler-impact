@@ -4,5 +4,79 @@ module Bundler
       VERSION: String
     end
     VERSION: String
+    VERDICTS: Array[String]
+    USAGE_ERROR: Integer
+
+    class Error < StandardError
+    end
+
+    class Upgrade
+      attr_reader name: String
+      attr_reader before: String
+      attr_reader after: String
+      attr_reader remote: String?
+      attr_reader skip: String?
+      def initialize: (name: String, before: untyped, after: untyped, ?remote: String?, ?skip: String?, **untyped) -> void
+    end
+
+    module Shell
+      def self.capture: (*untyped command, ?chdir: untyped, **untyped) -> [String, String, Integer]
+    end
+
+    class Lockfile
+      class Entry
+        attr_reader version: String
+        attr_reader remote: String?
+        attr_reader skip: String?
+      end
+      attr_reader entries: Hash[String, Entry]
+      def initialize: (untyped path, **untyped) -> void
+      def []: (String name) -> Entry?
+      def upgrades_to: (Lockfile newer, **untyped) -> Array[Upgrade]
+    end
+
+    class Outdated
+      def initialize: (?shell: untyped, **untyped) -> void
+      def upgrades: (lockfile: untyped, ?gems: Array[String], ?strict: bool, ?chdir: untyped, **untyped) -> Array[Upgrade]
+      def self.parse: (String output) -> Array[[String, String, String]]
+    end
+
+    class GemSource
+      def initialize: (?shell: untyped, ?gem_dirs: Array[String]?, ?workdir: String?, **untyped) -> void
+      def path: (String name, String version, ?remote: String?, **untyped) -> String
+      def cleanup: () -> void
+    end
+
+    class Smorg
+      CANDIDATES: Array[String]
+      attr_reader command: String
+      def initialize: (?command: String?, ?shell: untyped, ?env: untyped, **untyped) -> void
+      def self.find: (?env: untyped, **untyped) -> String?
+      def impact: (before: String, after: String, consumer: String, **untyped) -> Hash[String, untyped]
+    end
+
+    class Report
+      class Result
+        attr_reader upgrade: Upgrade
+        attr_reader report: Hash[String, untyped]?
+        attr_reader error: String?
+        def verdict: () -> String
+        def affected_calls: () -> Array[untyped]
+        def uncertainties: () -> Array[untyped]
+        def to_h: () -> Hash[Symbol, untyped]
+      end
+      attr_reader results: Array[Result]
+      def initialize: (Array[Result] results, **untyped) -> void
+      def verdict: () -> String
+      def exit_status: () -> Integer
+      def to_json: (*untyped) -> String
+      def to_s: () -> String
+    end
+
+    class CLI
+      def self.run: (Array[String] argv, **untyped) -> Integer
+      def initialize: (?stdout: untyped, ?stderr: untyped, ?shell: untyped, ?env: untyped, **untyped) -> void
+      def run: (Array[String] argv) -> Integer
+    end
   end
 end

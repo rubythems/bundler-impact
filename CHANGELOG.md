@@ -41,6 +41,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261214-001 - Templating now adds new template defaults to `patterns` and `license_eye.dependency_licenses` in `.structuredmerge/kettle-jem.yml`, keeps project-added items, and drops only items the template itself removed (tracked under `config_defaults` in `.structuredmerge/kettle-jem.lock`). Empty `.github/FUNDING.yml` platform values (`open_collective`, `ko_fi`, `liberapay`, `buy_me_a_coffee`) are filled from configured funding values; existing values are never overwritten.
 
+- `bundle impact`: for each upgrade reported by `bundle outdated`, or each version change between two lockfiles (`--lockfile-before`), run `smorg impact` and report SAFE, BEHAVIORAL, BREAKING or UNKNOWN for the code this project calls.
+
 ### Changed
 
 - kettle-jem-template-20260716-002 - Gemspecs now ship fewer repository-only
