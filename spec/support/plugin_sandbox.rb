@@ -39,7 +39,14 @@ class PluginSandbox
 
   # @return [Array(String, Integer)] combined output and exit status
   def bundle(*args)
-    env = {"BUNDLE_GEMFILE" => File.join(app, "Gemfile"), "BUNDLE_USER_HOME" => File.join(dir, "home")}
+    env = {
+      "BUNDLE_GEMFILE" => File.join(app, "Gemfile"),
+      "BUNDLE_USER_HOME" => File.join(dir, "home"),
+      # A plugin installed from a path resolves its dependencies from installed
+      # gems only, so the child must see the gems this process sees (in CI
+      # they live in vendor/bundle, which an unbundled environment drops).
+      "GEM_PATH" => Gem.path.join(File::PATH_SEPARATOR),
+    }
     Bundler.with_unbundled_env do
       output, status = Open3.capture2e(env, "bundle", *args, chdir: app)
       [output, status.exitstatus]

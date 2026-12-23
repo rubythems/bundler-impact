@@ -1,0 +1,5 @@
+{
+  "spec/support/plugin_sandbox.rb:998904695": [
+    [48, 56, 1, "Style/TrailingCommaInHashLiteral: Avoid comma after the last item of a hash.", 177545]
+  ]
+}

@@ -66,7 +66,9 @@ RSpec.describe "plugins.rb" do # rubocop:disable RSpec/DescribeClass
 
       sandbox = described_class.new
       begin
-        expect(sandbox.install).to eq(["Installed plugin bundler-impact\n", 0]).or(satisfy { |out, status| status.zero? && out.include?("Installed plugin bundler-impact") })
+        output, status = sandbox.install
+        expect(output).to include("Installed plugin bundler-impact")
+        expect(status).to eq(0)
         expect(sandbox.bundle("impact", "--version")).to eq(["bundler-impact #{Bundler::Impact::VERSION}\n", 0])
         expect(File.directory?(sandbox.gem_copy)).to be(true)
       ensure
