@@ -65,7 +65,7 @@ RSpec.describe Bundler::Impact::CLI do
     shell.smorg = [JSON.generate("verdict" => "BEHAVIORAL", "affected_calls" => [], "uncertainties" => []), "", 1]
 
     expect(status).to eq(1)
-    expect(stdout.string).to include("rack  3.1.8 -> 3.2.0  BEHAVIORAL", "Overall: BEHAVIORAL")
+    expect(stdout.string).to include("rack  3.1.8 -> 3.2.0  0       0        0          ⚠️ BEHAVIOR CHANGED", "Overall: BEHAVIORAL")
     expect(stderr.string).to eq("Analyzing rack 3.1.8 -> 3.2.0\n")
     smorg = shell.commands.last
     expect(smorg.values_at(0, 1, 6, 7)).to eq(["smorg", "impact", "--consumer", dir])
@@ -102,7 +102,19 @@ RSpec.describe Bundler::Impact::CLI do
     argv.push("--lockfile-before", write_lock("before.lock", "3.1.0"))
 
     expect(status).to eq(3)
-    expect(stdout.string).to include("rack: could not fetch rack 3.1.0")
+    expect(stdout.string).to include("❓ COULD NOT CHECK (1)\n    could not fetch rack 3.1.0")
+  end
+
+  it "exits 3 for anything unchecked only with --strict" do
+    report = {
+      "verdict" => "SAFE", "strict_verdict" => "UNKNOWN",
+      "findings" => [{"level" => "unchecked", "message" => "load-time code of Rack changed (rack.rb)", "sites" => []}]
+    }
+    shell.outdated = ["rack (newest 3.2.0, installed 3.1.8)\n", "", 1]
+    shell.smorg = [JSON.generate(report), "", 0]
+
+    expect(described_class.run(argv.dup, stdout: stdout, stderr: stderr, shell: shell, env: {"SMORG" => "smorg"})).to eq(0)
+    expect(described_class.run([*argv, "--strict"], stdout: stdout, stderr: stderr, shell: shell, env: {"SMORG" => "smorg"})).to eq(3)
   end
 
   it "reports a missing lockfile" do

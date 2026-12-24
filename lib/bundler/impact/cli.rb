@@ -33,7 +33,7 @@ module Bundler
         return 0 if options.nil?
 
         smorg = Smorg.new(command: options[:smorg], shell: @shell, env: @env)
-        report = Report.new(analyze(upgrades(options), smorg, options))
+        report = Report.new(analyze(upgrades(options), smorg, options), strict: options.fetch(:strict_verdict, false))
         @stdout.puts(options[:json] ? report.to_json : report.to_s)
         report.exit_status
       rescue OptionParser::ParseError, Error, Bundler::BundlerError, SystemCallError => error
@@ -53,6 +53,7 @@ module Bundler
           opts.on("--consumer PATH", "Code to check (default: the project root)") { |v| options[:consumer] = v }
           opts.on("--smorg COMMAND", "smorg executable to use (default: $SMORG, then smorg, smorg-rb, smorg-rs)") { |v| options[:smorg] = v }
           opts.on("--json", "Print JSON") { options[:json] = true }
+          opts.on("--strict", "Exit 3 when smorg could not check something") { options[:strict_verdict] = true }
           opts.on("-v", "--version", "Print the version") do
             @stdout.puts("bundler-impact #{VERSION}")
             return nil

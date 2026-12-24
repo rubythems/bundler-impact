@@ -45,7 +45,7 @@ class PluginSandbox
       # A plugin installed from a path resolves its dependencies from installed
       # gems only, so the child must see the gems this process sees (in CI
       # they live in vendor/bundle, which an unbundled environment drops).
-      "GEM_PATH" => Gem.path.join(File::PATH_SEPARATOR),
+      "GEM_PATH" => Gem.path.join(File::PATH_SEPARATOR)
     }
     Bundler.with_unbundled_env do
       output, status = Open3.capture2e(env, "bundle", *args, chdir: app)

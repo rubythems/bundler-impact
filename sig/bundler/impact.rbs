@@ -61,13 +61,18 @@ module Bundler
         attr_reader report: Hash[String, untyped]?
         attr_reader error: String?
         def verdict: () -> String
+        def strict_verdict: () -> String
         def affected_calls: () -> Array[untyped]
         def uncertainties: () -> Array[untyped]
+        def findings: () -> Array[Hash[String, untyped]]
+        def count: (String level) -> Integer
         def to_h: () -> Hash[Symbol, untyped]
       end
+      LEVELS: Array[String]
       attr_reader results: Array[Result]
-      def initialize: (Array[Result] results, **untyped) -> void
+      def initialize: (Array[Result] results, ?strict: bool, **untyped) -> void
       def verdict: () -> String
+      def strict_verdict: () -> String
       def exit_status: () -> Integer
       def to_json: (*untyped) -> String
       def to_s: () -> String

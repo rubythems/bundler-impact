@@ -92,6 +92,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - Temporary gem downloads are only removed when they are the directory this gem created under the system temporary directory
 
+- The report groups each gem's findings into what breaks, what changed and what could not be checked; unchecked items no longer make the result UNKNOWN unless `--strict` is given
+
 ### Deprecated
 
 ### Removed

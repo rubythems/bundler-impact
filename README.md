@@ -98,24 +98,39 @@ bundle impact
 ```
 
 ```text
-gem              upgrade         verdict  calls  unknowns
-connection_pool  2.4.0 -> 2.4.1  UNKNOWN  1      1
-rack             3.1.0 -> 3.1.8  UNKNOWN  4      1
+gem              upgrade         breaks  changed  unchecked  result
+connection_pool  2.4.0 -> 2.4.1  0       1        1          ⚠️ BEHAVIOR CHANGED, ❓ 1 not checked
+rack             3.1.0 -> 3.1.8  0       4        1          ⚠️ BEHAVIOR CHANGED, ❓ 1 not checked
 
-connection_pool:
-  app.rb:4 ConnectionPool#initialize (body_changed, constructor)
-  unknown: load-time code of ConnectionPool changed (connection_pool/version.rb)
+connection_pool 2.4.0 -> 2.4.1
+  ⚠️ BEHAVIOR CHANGED (1)
+    ConnectionPool#initialize: body_changed (app.rb:4)
+  ❓ COULD NOT CHECK (1)
+    load-time code of ConnectionPool changed (connection_pool.rb)
 
-rack:
-  app.rb:9 Rack::Response#initialize (body_changed, constructor)
-  app.rb:9 Rack::Request#params (transitive_body_changed, direct)
-  app.rb:10 Rack::Utils.escape_html (body_changed, dispatch)
-  app.rb:12 Rack::Response#finish (body_changed, direct)
-  unknown: load-time code of Rack::Utils changed (rack/utils.rb)
+rack 3.1.0 -> 3.1.8
+  ⚠️ BEHAVIOR CHANGED (4)
+    Rack::Request#params: transitive_body_changed (app.rb:9)
+    Rack::Response#finish: body_changed (app.rb:12)
+    Rack::Response#initialize: body_changed (app.rb:9)
+    Rack::Utils.escape_html: body_changed (app.rb:10)
+  ❓ COULD NOT CHECK (1)
+    load-time code of Rack::Utils changed (rack/utils.rb)
 
-Overall: UNKNOWN
+Overall: BEHAVIORAL
+Unchecked items never decide the result; pass --strict to exit 3 when there are any.
 Checks calls from this project into each gem. Calls between gems are not analyzed.
 ```
+
+Each gem's findings are grouped by what they mean for you, most urgent first:
+
+- 🛑 **BREAKS**: a call of yours will fail or bind differently after the upgrade.
+- ⚠️ **BEHAVIOR CHANGED**: a call of yours reaches code that changed.
+- ❓ **COULD NOT CHECK**: something smorg could not follow, such as code a class
+  runs when it loads. It proves nothing either way.
+
+The result of a gem is the worst of the first two. What could not be checked is
+listed and counted, and decides the result only with `--strict`.
 
 Check only some gems, or include releases the Gemfile does not allow yet:
 
@@ -142,9 +157,12 @@ Options:
 - `--consumer PATH`: code to check. Defaults to the project root.
 - `--smorg COMMAND`: the executable to use.
 - `--json`: print every upgrade's full impact report as JSON.
+- `--strict`: count anything that could not be checked as UNKNOWN.
 
 The exit status is the worst verdict, so it works as a CI gate: `0` SAFE,
-`1` BEHAVIORAL, `2` BREAKING, `3` UNKNOWN, `4` error.
+`1` BEHAVIORAL, `2` BREAKING, `3` UNKNOWN, `4` error. Without `--strict`,
+UNKNOWN means a gem could not be compared at all: it could not be fetched, or
+smorg could not parse it.
 
 The old version is read from the installed gem. A version that is not installed
 is downloaded with `gem fetch` from the source in the lockfile and unpacked to a
