@@ -41,6 +41,8 @@ Please file a bug if you notice a violation of semantic versioning.
 
 - kettle-jem-template-20261214-001 - Templating now adds new template defaults to `patterns` and `license_eye.dependency_licenses` in `.structuredmerge/kettle-jem.yml`, keeps project-added items, and drops only items the template itself removed (tracked under `config_defaults` in `.structuredmerge/kettle-jem.lock`). Empty `.github/FUNDING.yml` platform values (`open_collective`, `ko_fi`, `liberapay`, `buy_me_a_coffee`) are filled from configured funding values; existing values are never overwritten.
 
+- `bundle impact`: for each upgrade reported by `bundle outdated`, or each version change between two lockfiles (`--lockfile-before`), run `smorg impact` and report SAFE, BEHAVIORAL, BREAKING or UNKNOWN for the code this project calls.
+
 ### Changed
 
 - kettle-jem-template-20260716-002 - Gemspecs now ship fewer repository-only
@@ -87,6 +89,10 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20260728-001 - Generated Ruby workflows now use clearer
   setup-ruby-flash planning and can prepare appraisal-only jobs without
   installing the main Gemfile bundle.
+
+- Temporary gem downloads are only removed when they are the directory this gem created under the system temporary directory
+
+- The report groups each gem's findings into what breaks, what changed and what could not be checked; unchecked items no longer make the result UNKNOWN unless `--strict` is given
 
 ### Deprecated
 
@@ -166,6 +172,8 @@ Please file a bug if you notice a violation of semantic versioning.
 - kettle-jem-template-20261212-006 - Generated `Appraisal.root.gemfile` loads `gemfiles/modular/templating.gemfile` under plain Bundler (`bundle check`/`install`/`update`) when `K_JEM_TEMPLATING=true` or `STRUCTUREDMERGE_DEV` is set, not only inside `generator_only`, so unreleased StructuredMerge siblings resolve outside Appraisal generation.
 
 ### Security
+
+- `plugins.rb` loads nothing until `bundle impact` runs, so a load failure can no longer make `bundle plugin install --path` delete the source directory; `rake plugin:try` installs the plugin from a throwaway copy
 
 ## [0.1.0] - 2026-12-23
 

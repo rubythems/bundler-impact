@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Bundler runs `bundler-NAME` for `bundle NAME`, so installing this gem is
+# enough to get `bundle impact`.
+require "bundler/impact"
+
+exit(Bundler::Impact::CLI.run(ARGV))

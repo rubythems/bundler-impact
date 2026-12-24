@@ -15,6 +15,36 @@
 
 ## 🌻 Synopsis <a href="https://discord.gg/3qme4XHNKN"><img alt="Galtzo FLOSS Logo by Aboling0, CC BY-SA 4.0" src="https://logos.galtzo.com/assets/images/galtzo-floss/avatar-128px.svg" width="8%" align="right"/></a> <a href="https://ruby-toolbox.com"><img alt="ruby-lang Logo, Yukihiro Matsumoto, Ruby Visual Identity Team, CC BY-SA 2.5" src="https://logos.galtzo.com/assets/images/ruby-lang/avatar-128px.svg" width="8%" align="right"/></a>
 
+`bundler-impact` adds `bundle impact`: before you upgrade a gem, see whether the
+change reaches code your project actually calls.
+
+For every upgrade it runs [StructuredMerge](https://github.com/structuredmerge/structuredmerge)'s
+`smorg impact`, a static analysis that compares the old and new version of the
+gem against your code. No gem code is executed and nothing is installed.
+
+Each upgrade gets one verdict:
+
+- **SAFE**: nothing your project calls changed.
+- **BEHAVIORAL**: a method you call, or a helper it calls, changed its body.
+- **BREAKING**: a method you call was removed, made less visible, or changed
+  its signature in a way your call does not satisfy.
+- **UNKNOWN**: the analysis cannot tell. The report says why.
+
+Upgrades come from one of two places:
+
+- `bundle outdated`, to ask "what would upgrading touch?"
+- the difference between two lockfiles, to ask "what does this pull request's
+  upgrade touch?"
+
+Know the limits before you trust a result:
+
+- It checks calls from *your project* into each gem. Calls between gems are not
+  analyzed, so a break that reaches you through another gem is not seen.
+- Expect UNKNOWN often. Ruby is dynamic and the analyzer does not guess.
+- Native extensions are not analyzed.
+- Gems from git or path sources are reported as UNKNOWN.
+- It narrows where to look. It does not replace running your tests.
+
 ## ✨ Installation
 
 Install the gem and add to the application's Gemfile by executing:
@@ -31,9 +61,112 @@ gem install bundler-impact
 
 ## ⚙️ Configuration
 
+`bundle impact` needs a StructuredMerge command line that implements
+`impact`. Either one works, because they share a report format:
+
+- `smorg`, the Rust executable: `cargo install smorg`
+- `smorg-rb`, the Ruby executable: `gem install smorg-rb`
+
+The executable is chosen in this order:
+
+1. `--smorg COMMAND`
+2. the `SMORG` environment variable
+3. the first of `smorg`, `smorg-rb`, `smorg-rs` found on `PATH`
+
+Installing the gem is enough to get the command, because Bundler runs the
+`bundler-impact` executable for `bundle impact`.
+
+It can also be installed as a Bundler plugin:
+
+```console
+bundle plugin install bundler-impact
+```
+
+> [!WARNING]
+> Never run `bundle plugin install bundler-impact --path DIR`
+> with `DIR` set to a working checkout. When a plugin fails to load, Bundler deletes
+> the plugin's directory, and for `--path` that directory is `DIR`: uncommitted work
+> is gone. To try the plugin from a checkout of this gem, run `bundle exec rake plugin:try`,
+> which installs from a throwaway copy.
+
 ## 🔧 Basic Usage
 
-TODO: Write usage instructions here
+Check every upgrade your Gemfile allows:
+
+```console
+bundle impact
+```
+
+```text
+gem              upgrade         breaks  changed  unchecked  result
+connection_pool  2.4.0 -> 2.4.1  0       1        1          ⚠️ BEHAVIOR CHANGED, ❓ 1 not checked
+rack             3.1.0 -> 3.1.8  0       4        1          ⚠️ BEHAVIOR CHANGED, ❓ 1 not checked
+
+connection_pool 2.4.0 -> 2.4.1
+  ⚠️ BEHAVIOR CHANGED (1)
+    ConnectionPool#initialize: body_changed (app.rb:4)
+  ❓ COULD NOT CHECK (1)
+    load-time code of ConnectionPool changed (connection_pool.rb)
+
+rack 3.1.0 -> 3.1.8
+  ⚠️ BEHAVIOR CHANGED (4)
+    Rack::Request#params: transitive_body_changed (app.rb:9)
+    Rack::Response#finish: body_changed (app.rb:12)
+    Rack::Response#initialize: body_changed (app.rb:9)
+    Rack::Utils.escape_html: body_changed (app.rb:10)
+  ❓ COULD NOT CHECK (1)
+    load-time code of Rack::Utils changed (rack/utils.rb)
+
+Overall: BEHAVIORAL
+Unchecked items never decide the result; pass --strict to exit 3 when there are any.
+Checks calls from this project into each gem. Calls between gems are not analyzed.
+```
+
+Each gem's findings are grouped by what they mean for you, most urgent first:
+
+- 🛑 **BREAKS**: a call of yours will fail or bind differently after the upgrade.
+- ⚠️ **BEHAVIOR CHANGED**: a call of yours reaches code that changed.
+- ❓ **COULD NOT CHECK**: something smorg could not follow, such as code a class
+  runs when it loads. It proves nothing either way.
+
+The result of a gem is the worst of the first two. What could not be checked is
+listed and counted, and decides the result only with `--strict`.
+
+Check only some gems, or include releases the Gemfile does not allow yet:
+
+```console
+bundle impact rack faraday
+bundle impact --latest
+```
+
+Check the upgrade a pull request makes, by comparing its lockfile with the one
+on the base branch:
+
+```console
+git show origin/main:Gemfile.lock > /tmp/base.lock
+bundle impact --lockfile-before /tmp/base.lock
+```
+
+Options:
+
+- `--lockfile PATH`: lockfile holding the upgraded versions. Defaults to this
+  project's.
+- `--lockfile-before PATH`: compare against this older lockfile instead of
+  running `bundle outdated`.
+- `--latest`: consider the newest release even when the Gemfile does not allow it.
+- `--consumer PATH`: code to check. Defaults to the project root.
+- `--smorg COMMAND`: the executable to use.
+- `--json`: print every upgrade's full impact report as JSON.
+- `--strict`: count anything that could not be checked as UNKNOWN.
+
+The exit status is the worst verdict, so it works as a CI gate: `0` SAFE,
+`1` BEHAVIORAL, `2` BREAKING, `3` UNKNOWN, `4` error. Without `--strict`,
+UNKNOWN means a gem could not be compared at all: it could not be fetched, or
+smorg could not parse it.
+
+The old version is read from the installed gem. A version that is not installed
+is downloaded with `gem fetch` from the source in the lockfile and unpacked to a
+temporary directory, which is removed afterwards.
 
 ## 🦷 FLOSS Funding
 
@@ -451,7 +584,7 @@ Thanks for RTFM. ☺️
 | Field | Value |
 |---|---|
 | Package | bundler-impact |
-| Description | 💎 TODO: Write a longer description or delete this line. |
+| Description | 💎 bundle impact: see which gem upgrades reach code your project calls |
 | Homepage | https://github.com/rubythems/bundler-impact |
 | Source | https://github.com/rubythems/bundler-impact |
 | License | `MIT` |
